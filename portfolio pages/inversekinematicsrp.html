@@ -4,9 +4,9 @@
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>A. Carotenuto | Inverse Kinematics RRP</title>
-  <meta name="description" content="A C++ inverse-kinematics toolkit for a revolute-revolute-prismatic manipulator, with Denavit-Hartenberg and URDF models.">
-  <meta name="keywords" content="robotics, inverse kinematics, forward kinematics, C++, URDF, ROS 2, Denavit-Hartenberg">
+  <title>A. Carotenuto | ROS 2 Manipulator Kinematics Toolkit</title>
+  <meta name="description" content="A C++ and ROS 2 toolkit for forward and inverse kinematics across five manipulator families, using DH/YAML and URDF models with position-only or full-pose IK.">
+  <meta name="keywords" content="robotics, forward kinematics, inverse kinematics, C++, ROS 2, Stanford arm, URDF, Denavit-Hartenberg, numerical IK">
 
   <link href="../assets/img/favicon.png" rel="icon">
   <link href="../assets/img/apple-touch-icon.png" rel="apple-touch-icon">
@@ -19,6 +19,20 @@
   <link href="../assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
   <link href="../assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
   <link href="../assets/css/main.css" rel="stylesheet">
+  <!-- MathJax Configuration -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <!-- Cloudflare Web Analytics -->
+  <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b666515f1a87480980a5361e55433eb5"}'></script>
+  <!-- End Cloudflare Web Analytics -->
 </head>
 
 <body class="index-page">
@@ -43,7 +57,7 @@
 
   <main class="main">
     <section id="about" class="about section project-page">
-      <div class="container section-title-small" data-aos="fade-up"><h2>InverseKinematicsRP</h2></div>
+      <div class="container section-title-small" data-aos="fade-up"><h2>ROS 2 Manipulator Kinematics Toolkit</h2></div>
       <section id="portfolio-details" class="portfolio-details section">
         <div class="container" data-aos="fade-up" data-aos-delay="100">
           <div class="row gy-4">
@@ -62,25 +76,39 @@
                 <h3>Project information</h3>
                 <ul>
                   <li><strong>Category</strong>: Robotics</li>
-                  <li><strong>Focus:</strong> <span class="cat-tag">Inverse Kinematics</span> <span class="cat-tag">Robot Modelling</span> <span class="cat-tag">Numerical Methods</span></li>
-                  <li><strong>Tech Stack</strong>: <span class="tech-tag">C++</span> <span class="tech-tag">Eigen</span> <span class="tech-tag">urdfdom</span> <span class="tech-tag">yaml-cpp</span> <span class="tech-tag">ROS 2</span></li>
-                  <li><strong>Project date</strong>: October 2026</li>
+                  <li><strong>Focus:</strong> <span class="cat-tag">Inverse Kinematics</span> <span class="cat-tag">Robot Modelling</span> <span class="cat-tag">ROS 2 Integration</span></li>
+                  <li><strong>Tech Stack</strong>: <span class="tech-tag">C++17</span> <span class="tech-tag">Eigen</span> <span class="tech-tag">urdfdom</span> <span class="tech-tag">yaml-cpp</span> <span class="tech-tag">ROS 2 Jazzy</span> <span class="tech-tag">RViz2</span></li>
+                  <li><strong>Project date</strong>: November 2026</li>
                   <li><a href="https://github.com/Alessandro-Carotenuto/InverseKinematicsRP" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-accent w-100 fs-6">Official Repository <i class="bi bi-github"></i></a></li>
                 </ul>
               </div>
             </div>
             <div class="col-12 mt-4">
               <div class="row gy-3 text-center">
-                <div class="col-md-4"><div class="info-wrap bg-light rounded shadow-sm p-4 h-100"><h2 class="fw-bold" style="color: var(--secondary-accent-color);">2</h2><p class="mb-0">Interchangeable model backends</p><small>DH and URDF</small></div></div>
-                <div class="col-md-4"><div class="info-wrap bg-light rounded shadow-sm p-4 h-100"><h2 class="fw-bold" style="color: var(--secondary-accent-color);">RRP</h2><p class="mb-0">Revolute-Revolute-Prismatic</p><small>Example manipulator</small></div></div>
-                <div class="col-md-4"><div class="info-wrap bg-light rounded shadow-sm p-4 h-100"><h2 class="fw-bold" style="color: var(--secondary-accent-color);">SVD</h2><p class="mb-0">Jacobian pseudoinverse</p><small>Iterative position IK</small></div></div>
+                <div class="col-md-4"><div class="info-wrap bg-light rounded shadow-sm p-4 h-100"><h2 class="fw-bold" style="color: var(--secondary-accent-color);">5</h2><p class="mb-0">Manipulator Families</p><small>2R · 3R · SCARA · RRP-flv · Stanford</small></div></div>
+                <div class="col-md-4"><div class="info-wrap bg-light rounded shadow-sm p-4 h-100"><h2 class="fw-bold" style="color: var(--secondary-accent-color);">DH / URDF</h2><p class="mb-0">Model Formats</p><small>One shared kinematics interface</small></div></div>
+                <div class="col-md-4"><div class="info-wrap bg-light rounded shadow-sm p-4 h-100"><h2 class="fw-bold" style="color: var(--secondary-accent-color);">XYZ + RPY</h2><p class="mb-0">IK Task Modes</p><small>Full pose on Stanford</small></div></div>
               </div>
             </div>
             <div class="col-12 portfolio-description">
               <h2>Overview</h2>
-              <p>This C++ project implements forward and inverse kinematics for a revolute-revolute-prismatic robot arm. A numerical Jacobian and its SVD-based pseudoinverse drive an iterative solver that updates joint coordinates to reduce Cartesian end-effector position error.</p>
-              <p>The same algorithms work with two model representations through a shared <code>KinematicModel</code> interface. <code>DHModel</code> loads Denavit-Hartenberg parameters directly or from YAML; <code>URDFModel</code> parses a robot description with <code>urdfdom</code>, extracts the selected base-to-tool chain, and handles revolute, prismatic and fixed joints. The project implements FK, Jacobian and IK itself rather than delegating those calculations to KDL.</p>
-              <p>The current IK solves Cartesian position only; end-effector orientation is outside the present solver scope. ROS 2 integration is part of the project roadmap.</p>
+              <p>This C++ project implements forward and inverse kinematics for five manipulator families: 2R and 3R planar arms, SCARA, RRP-flv and a classical Stanford arm. Each model can be described by Denavit-Hartenberg parameters in YAML or as a URDF chain, then loaded through the shared <code>KinematicModel</code> interface.</p>
+              <p>The solver estimates Jacobians with finite differences and uses Eigen’s SVD pseudoinverse for iterative IK. Each model has a task mode: DH descriptions declare it in YAML (<code>ik_mode</code>), while URDF chains infer it from their size, switching to full pose from six degrees of freedom. 2R, 3R, SCARA and RRP-flv solve end-effector position; Stanford solves position and orientation from roll, pitch and yaw targets. SCARA has four joints, but its yaw is not controlled by the current position-only task.</p>
+              <p>A ROS 2 node reads targets from <code>targetPosition.yaml</code> when <code>/EE_pos_update</code> is called, reports convergence, and publishes successful configurations on <code>/joint_states</code>. <code>robot_state_publisher</code> turns those joint states into the transforms displayed by RViz. The active model can be changed at runtime through the <code>model_name</code> parameter; when the new model is a URDF, the node also updates <code>robot_description</code>, so the robot shown in RViz changes with it.</p>
+
+              <h2>How the Solver Works</h2>
+              <ol>
+                <li><strong>Seed search</strong>: <code>NaiveSeedGeneratorForIK()</code> looks for a starting configuration without derivatives, moving one joint at a time and halving the step sizes when a full sweep brings no improvement.</li>
+                <li><strong>Iterative refinement</strong>: up to 20 pseudoinverse updates, wrapping revolute angles and clamping every joint to its limits.</li>
+                <li><strong>Full-pose task</strong>: the Jacobian becomes \(6 \times n\), and the orientation error is an axis-angle vector weighted by 0.25 against the position error.</li>
+                <li><strong>Fallback seeds</strong>: if a full-pose solve does not converge, the solver restarts from alternative configurations, first perturbing one joint at a time and then all of them together.</li>
+              </ol>
+
+              <div style="text-align: center; margin: 15px 0;">
+                $$\Delta q = J^{+} e, \qquad q \leftarrow q + \Delta q$$
+              </div>
+
+              <p>A solution is accepted when the position error is below \(10^{-4}\) and, for full-pose targets, the orientation error is below \(10^{-3}\) rad.</p>
             </div>
           </div>
         </div>
@@ -90,10 +118,10 @@
     <section id="project-pillars" class="project-pillars section">
       <div class="container section-title-small" data-aos="fade-up"><h2>Key Elements</h2></div>
       <div class="container"><div class="row gy-4">
-        <div class="col-lg-3 col-md-6"><div class="info-wrap text-center bg-light rounded shadow-sm p-4 h-100"><i class="bi bi-diagram-3 fs-1" style="color: var(--secondary-accent-color);"></i><h5 class="mt-2">One model interface</h5><p><code>KinematicModel</code> lets the same Jacobian and IK algorithms operate on either DH or URDF robot descriptions.</p></div></div>
-        <div class="col-lg-3 col-md-6"><div class="info-wrap text-center bg-light rounded shadow-sm p-4 h-100"><i class="bi bi-bounding-box fs-1" style="color: var(--secondary-accent-color);"></i><h5 class="mt-2">URDF chain extraction</h5><p>Loads a chosen base-to-tool chain and applies each joint origin and motion for forward kinematics.</p></div></div>
-        <div class="col-lg-3 col-md-6"><div class="info-wrap text-center bg-light rounded shadow-sm p-4 h-100"><i class="bi bi-calculator fs-1" style="color: var(--secondary-accent-color);"></i><h5 class="mt-2">Numerical IK</h5><p>A finite-difference Jacobian and SVD pseudoinverse iteratively reduce position error at the end-effector.</p></div></div>
-        <div class="col-lg-3 col-md-6"><div class="info-wrap text-center bg-light rounded shadow-sm p-4 h-100"><i class="bi bi-check2-square fs-1" style="color: var(--secondary-accent-color);"></i><h5 class="mt-2">Model-level verification</h5><p>Tests cover model loading, forward kinematics, Jacobians, IK and equivalence of the visual and kinematic URDF models.</p></div></div>
+        <div class="col-lg-3 col-md-6"><div class="info-wrap text-center bg-light rounded shadow-sm p-4 h-100"><i class="bi bi-diagram-3 fs-1" style="color: var(--secondary-accent-color);"></i><h5 class="mt-2">Shared model interface</h5><p><code>KinematicModel</code> lets DH/YAML and URDF descriptions use the same forward-kinematics, Jacobian and IK code.</p></div></div>
+        <div class="col-lg-3 col-md-6"><div class="info-wrap text-center bg-light rounded shadow-sm p-4 h-100"><i class="bi bi-bounding-box fs-1" style="color: var(--secondary-accent-color);"></i><h5 class="mt-2">Position and full-pose IK</h5><p>2R, 3R, SCARA and RRP-flv solve XYZ targets; the Stanford model also uses target roll, pitch and yaw.</p></div></div>
+        <div class="col-lg-3 col-md-6"><div class="info-wrap text-center bg-light rounded shadow-sm p-4 h-100"><i class="bi bi-calculator fs-1" style="color: var(--secondary-accent-color);"></i><h5 class="mt-2">Numerical solver</h5><p>Finite-difference Jacobians and an Eigen SVD pseudoinverse drive bounded IK; <code>NaiveSeedGeneratorForIK()</code> searches for a useful initial configuration.</p></div></div>
+        <div class="col-lg-3 col-md-6"><div class="info-wrap text-center bg-light rounded shadow-sm p-4 h-100"><i class="bi bi-broadcast fs-1" style="color: var(--secondary-accent-color);"></i><h5 class="mt-2">ROS 2 and RViz</h5><p>A Trigger service reads YAML targets; converged joint states are published on <code>/joint_states</code> for visualization in RViz.</p></div></div>
       </div></div>
     </section>
 
